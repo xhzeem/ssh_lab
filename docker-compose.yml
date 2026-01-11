@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "8080:80"
+    networks:
+      - lab_net
+
+  server-1:
+    build: ./server-1
+    ports:
+      - "8001:8001"
+      - "2201:22"
+    networks:
+      - lab_net
+    depends_on:
+      - dashboard
+
+  server-2:
+    build: ./server-2
+    ports:
+      - "2202:22"
+    networks:
+      - lab_net
+    depends_on:
+      - server-1
+
+  server-3:
+    build: ./server-3
+    ports:
+      - "2203:22"
+    networks:
+      - lab_net
+    depends_on:
+      - server-2
+
+  server-4:
+    build: ./server-4
+    ports:
+      - "2204:22"
+    networks:
+      - lab_net
+    depends_on:
+      - server-3
+
+networks:
+  lab_net:
+    driver: bridge
